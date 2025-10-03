@@ -1,74 +1,85 @@
-- **What is SWIFT?**
+**What is SWIFT?**
+  
 SWIFT (Shaw WIcked Fast Transport) is a pure Java based middleware implementation built inhouse for replacing LBM in GUAS. It is a home-grown middleware for communication in distributed systems like GUAS. It provides Java based unreliable multicast and Java NIO-based TCP for communication. SWIFT requires the use of a set of Resolver server processes to allow applications to find each other. With the current level of tuning, SWIFT achieves performance (throughput and latency) better than LBM. SWIFT outperforms LBM 3.3 - in both throughput and also has a better latency(200us) than LBM 3.3 which had a latency of about 260us. Currently GUAS, EOMM are clients of SWIFT.
 
-- **What are the functions of SWIFT?**
-Provides publish/subscribe based messaging.
-Facilitates peer discovery.
-Hides low level host:port:pid info from users.
-Provides high-performance communication.
-Provides two communication modes - TCP and UDP multicast.
+**What are the functions of SWIFT?**
+  
+- Provides publish/subscribe based messaging.
+- Facilitates peer discovery.
+- Hides low level host:port:pid info from users.
+- Provides high-performance communication.
+- Provides two communication modes - TCP and UDP multicast.
 
-- **How did SWIFT evolve?**
+**How did SWIFT evolve?**
+
 There were problems with LBM upgrade - weird silent crashes, core dumps, memory leaks etc. LBM TCP’s blocking send(), problems with LBM request-response. Problems with NAK handling - retransmissions are sent over multicast and NAK storms attain a state of self sustained loop. There were also problems with 64 bit LBM. High multicast loss over windows, memory management problems as JVM had no control over on C side memory.
 
-- **What is the architecture of SWIFT?**
-Peer to peer architecture.
-No central daemon/server involved in application data messaging path.
-Requires the use of Resolver processes for applications to find each other
-Topic-resolution/peer-discovery is daemon based
-SWIFT network consists of 2 types of processes
-Client applications – publishers/subscribers (GUAS applications)
-Resolver processes
+**What is the architecture of SWIFT?**
+- Peer to peer architecture.
+- No central daemon/server involved in application data messaging path.
+- Requires the use of Resolver processes for applications to find each other
+- Topic-resolution/peer-discovery is daemon based
+- SWIFT network consists of 2 types of processes
+- Client applications – publishers/subscribers (GUAS applications)
+- Resolver processes
 
-- **What is SWIFT TCP?**
-Java NIO based TCP – non-blocking and multiplexed I/O.
-Provides reliable and ordered message delivery.
-Byte streaming protocol, so no packet size limitation.
-Receiver paced messaging, senders can only go as fast as receiver can handle.
-All Resolver-Client communication happens over TCP.
+**What is SWIFT TCP?**
 
-- **What is SWIFT multicast?**
-Built over java.net UDP sockets
-Also provides JNI based implementation on Solaris using EventCompletion ports.
-Efficient since scalability burden is on the network hardware.
-UDP multicast is unreliable – SWIFT adds it’s own layer of reliability(using durable mode).
-Can deliver messages out of order.
-Packet based protocol, cannot transmit datagrams of sizes > 64K.
-No inbuilt fragmentation and reassembly, uses TCP to send larger packets.
+- Java NIO based TCP – non-blocking and multiplexed I/O.
+- Provides reliable and ordered message delivery.
+- Byte streaming protocol, so no packet size limitation.
+- Receiver paced messaging, senders can only go as fast as receiver can handle.
+- All Resolver-Client communication happens over TCP.
 
-- **What are SWIFT throughput and latency numbers?**
-For the throughput numbers of simple GUAS applications across different releases please look at 
-For round trip latency of pure SWIFT applications - please look at Also note that these latency numbers are based on pure SWIFT applications.
+**What is SWIFT multicast?**
 
-- **What is CentralResolver? What are its functions?**
-Single CentralResolver serves all applications firm wide.
-Helps client applications to locate corresponding DomainResolver.
-Runs on cluster and registers its location under service name 'guas/swift_resolver/central_resolver' for production setups and 'guas/guastest/swift_resolver/central_resolver/{nyc,hyd}' for test setups.
-All applications are configured with this CentralResolver location.
-Scales well with 700+ connections in production.
-Clients automatically retry connection attempts to CR by re-resolving CR location by looking up the service name.
-Only one CentralResolver will have the registration of the service name at any given time.
+- Built over java.net UDP sockets
+- Also provides JNI based implementation on Solaris using EventCompletion ports.
+- Efficient since scalability burden is on the network hardware.
+- UDP multicast is unreliable – SWIFT adds it’s own layer of reliability(using durable mode).
+- Can deliver messages out of order.
+- Packet based protocol, cannot transmit datagrams of sizes > 64K.
+- No inbuilt fragmentation and reassembly, uses TCP to send larger packets.
 
-- **What is DomainResolver?**
-Each domain runs its own DomainResolver process.
-Unlike CentralResolvers, does not require to register its location with SvcDirector under any service name.
-Helps actual publishers and subscribers to discover each other.
-Handles peer discovery. Proactively notifies any changes in location.
-Informs subscribers about: Transport type being used by publisher, Publisher host:port location, Source multicast address
-Assigns unique numeric IDs to each namespace string
+  **What are SWIFT throughput and latency numbers?**
+  
+- For the throughput numbers of simple GUAS applications across different releases please look at...
+- For round trip latency of pure SWIFT applications - please look at Also note that these latency numbers are based on pure SWIFT applications.
+
+  **What is CentralResolver? What are its functions?**
+  
+- Single CentralResolver serves all applications firm wide.
+- Helps client applications to locate corresponding DomainResolver.
+- Runs on cluster and registers its location under service name 'guas/swift_resolver/central_resolver' for production setups and 'guas/guastest/swift_resolver/central_resolver/{nyc,hyd}' for test setups.
+- All applications are configured with this CentralResolver location.
+- Scales well with 700+ connections in production.
+- Clients automatically retry connection attempts to CR by re-resolving CR location by looking up the service name.
+- Only one CentralResolver will have the registration of the service name at any given time.
+
+**What is DomainResolver?**
+
+- Each domain runs its own DomainResolver process.
+- Unlike CentralResolvers, does not require to register its location with SvcDirector under any service name.
+- Helps actual publishers and subscribers to discover each other.
+- Handles peer discovery. Proactively notifies any changes in location.
+- Informs subscribers about: Transport type being used by publisher, Publisher host:port location, Source multicast address.
+- Assigns unique numeric IDs to each namespace string.
 - Clients include this numeric ID in each message instead of longer topic strings
 - Significantly shortens message size
 - Saves bandwidth and leads to efficient network utilization
-Informs clients in event of peer termination
-Informs wildcard subscribers about matching publishers
+- Informs clients in event of peer termination
+- Informs wildcard subscribers about matching publishers
 
-- **Where do test/production central resolvers run?**
+**Where do test/production central resolvers run?**
+
 All Central Resolvers run on cluster and the only difference is that test Central Resolvers bind to ephemeral port whereas production Central Resolver binds to fixed port 9043. Production Central Resolver register its location with SvcDirector under service name 'guas/swift_resolver/central_resolver'. The table below summarizes the same along with the run directories:
 
-- **What is prod domain resolver? Why is it needed?**
+**What is prod domain resolver? Why is it needed?**
+
 We have one DomainResolver daemon process running under each CentralResolver which resolves all the SWIFT namespaces over 'prod' domain. All the applications in a resolver cloud will connect to the 'prod' DomainResolver to resolve their namespaces with prefix '/guas/prod/'. This is typically needed so that all the GUAS applications show up in Housekeeper. All the applications send a ping to the prod DomainResolver and Housekeeper subscribes to '/guas/prod' domain.
 
-- **How do I know if my application has connected to the correct Central Resolver and Domain Resolver?**
+**How do I know if my application has connected to the correct Central Resolver and Domain Resolver?**
+
 You may grep for your application name/host:port in the CentralResolver/DomainResolver log files.
 
 - **Can I connect to multiple resolver systems? Can I connect to production Central Resolver to resolve a namespace corresponding to a test Domain Resolver?**
