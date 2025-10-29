@@ -19,11 +19,17 @@
 ## Major Architectural Layers:
 
 **Application Layer**:   CentralResolver (client, domain & master coordination)
+
                     ↓
+                    
 **Service Layer**:      HeartbeatScheduler, EventDispatcher, Worker
+
                     ↓
+                    
 **Transport Layer**:    TCPNetworkChannel, SubscriberChannel, PublisherChannel
+
                     ↓
+                    
 **Network Layer**:      TCPNetworkLayer (low-level TCP comms)
 
 
@@ -77,33 +83,5 @@
 
 ## Core Workflows:
 
-Client sends a CRConnect w/ version.
-CentralResolver checks for version compatibility.
-Registers client, adds to reply channel.
-Heartbeat session created for health monitoring.
-Sends snapshot location server info (if available) to client.
+<img width="962" height="1238" alt="Screenshot 2025-09-18 100708" src="https://github.com/user-attachments/assets/b200ffb8-cfb6-48a8-aed6-4a0e74963631" />
 
-
-**2. Presence Management and Master Election**
-
-Multiple CRs try to register; only one becomes master.
-Failed ones send CRPresence, coordinate with master.
-Master elected based on config, uptime, priorities.
-Backups either wait, retry, or exit per policy.
-
-
-**3. Domain Resolver Registration**
-
-DomainResolver asks to register for a domain regex.
-CentralResolver checks for conflicts, duplicate domain control.
-Takeover logic depends on resolver priorities/force flags.
-RegexChannelId assigned, SubscribeRegex invoked for base Resolver.
-Notification sent to DomainResolver.
-
-
-**4. Heartbeat Monitoring and Cleanup**
-
-Clients send heartbeats at regular intervals.
-HeartbeatScheduler updates client sessions.
-Missed heartbeats trigger timeout handler.
-Client forcibly removed, resources cleaned up.
