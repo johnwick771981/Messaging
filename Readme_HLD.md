@@ -1,4 +1,4 @@
-c# SWIFT Architecture Overview
+# SWIFT Architecture Overview
 
 **SWIFT** is my high-performance messaging system designed for fast, reliable communication between distributed applications. It supports both TCP (unicast) and UDP Multicast transports with an advanced resolver system for namespace management.
 
