@@ -3,16 +3,25 @@ Domain Resolver is a distributed messaging system component for managing namespa
 
 ## Key Components:
 **Logging**: General and stats loggers for observability.
+
 **Persistent Storage**: Uses a SHARP-based `Registry` for durable, transactional namespace registration.
+
 **Heartbeat Scheduler**: Monitors client health and triggers registration expiration/cleanup.
+
 **Message Handlers**: Uses chained handlers to add durable-specific logic atop the base class.
+
 **PJRmi Remote**: Allows remote clients to interact with the registry via RMI.
-**Lifecycle Management**: Ensures clean startup/shutdown via atomic flags.\
+
+**Lifecycle Management**: Ensures clean startup/shutdown via atomic flags.
+
 
 ## Architectural Layers:
 **Application:** Domain Resolver (business logic)
+
 **Service:** Registry, Heartbeat Scheduler
+
 **Persistence:** SHARP-backed Registry Database
+
 **Transport:** Network and remote (PJRmi)
 
 
@@ -20,6 +29,7 @@ Domain Resolver is a distributed messaging system component for managing namespa
 
 ## Major Classes:
 **NamespaceStatusHandler**: Handles status changes, aiding state recovery after connection loss.
+
 **DomainResolverRmi**: Exposes the registry interface for remote method calls.
 
 ## Core Workflows:
