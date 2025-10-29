@@ -37,6 +37,16 @@ c# SWIFT Architecture Overview
 
 ## 2. Message Flow and Protocol -  Attach necessary designs
 
+<img width="2117" height="1353" alt="message_flow protocol" src="https://github.com/user-attachments/assets/3ebd54d7-8644-4516-9baf-945048101f7e" />
+
+### Step-by-Step Flow:
+
+<img width="1395" height="1297" alt="step-by-step flow" src="https://github.com/user-attachments/assets/513657a4-65a4-41ce-8c84-a4c972dcce98" />
+
+### Control v/s Data Plane architecture
+
+<img width="1667" height="956" alt="control vs data plane" src="https://github.com/user-attachments/assets/8d8d314c-0dfd-4f03-bdb5-b38ed1b39a5f" />
+
 
 
 ## 3. Detailed Step-by-Step SWIFT Flow
