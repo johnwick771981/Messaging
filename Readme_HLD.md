@@ -4,6 +4,7 @@ c# SWIFT Architecture Overview
 
 ## 1. Core Architectural Design
 
+<img width="2363" height="1157" alt="Screenshot 2025-07-17 160123" src="https://github.com/user-attachments/assets/d5be89b2-9c04-4935-8580-288511afe8c2" />
 
 
 ### Key Components
