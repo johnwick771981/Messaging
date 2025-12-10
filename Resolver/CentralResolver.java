@@ -41,9 +41,6 @@ import java.util.logging.Logger;
  * resolver to send NOTIFY_PUBLISH messages when a client connects to it,
  * the clients themselves need to send a special CRConnect message in order
  * to register themselves with the CentralResolver.
- *
- * @author lokshai
- * @author djeup
  */
 public class CentralResolver extends Resolver
 {

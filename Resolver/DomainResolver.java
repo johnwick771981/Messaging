@@ -57,8 +57,6 @@ import static johnwick771981.smart.swift.NamedChannelDatabase.TransportType.MULT
  * <p>Note that this class mainly handles durable requests from the clients
  * currently and relies on super class for all other non-durable request
  * processing. This is likely to get improved.
- *
- * @author kumard
  */
 public class DomainResolver extends Resolver
 {

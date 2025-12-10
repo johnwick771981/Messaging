@@ -41,15 +41,6 @@
 //# 1 "src/java/johnwick771981/smart/swift/ByteBufferPoolProperties.prejava"
 
 //# 1 "src/java/johnwick771981/smart/swift/ByteBufferPoolProperties.prejava"
-/*
- * Copyright 2010 D.E. Shaw & Co.  All rights reserved.
- *
- * This software is the confidential and proprietary information
- * of D.E. Shaw & Co. ("Confidential Information").  You
- * shall not disclose such Confidential Information and shall use
- * it only in accordance with the terms of the license agreement
- * you entered into with D.E. Shaw & Co.
- */
 
 package johnwick771981.smart.swift;
 
@@ -82,16 +73,6 @@ public class ByteBufferPoolProperties
 /*
  * propertiesclass.h
  *
- */
-
-/*
- * Copyright (c) 2006 D. E. Shaw & Co., L.P. All rights reserved.
- *
- * This software is the confidential and proprietary information
- * of D. E. Shaw & Co., L.P. ("Confidential Information").  You
- * shall not disclose such Confidential Information and shall use
- * it only in accordance with the terms of the license agreement
- * you entered into with D. E. Shaw & Co., L.P.
  */
 
 /*

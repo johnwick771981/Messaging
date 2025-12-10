@@ -1,6 +1,6 @@
 
 
-package deshaw.smart.swift;
+package johnwick771981.smart.swift;
 
 /**
  * This class is used to send response messages using SWIFT. Since responses
