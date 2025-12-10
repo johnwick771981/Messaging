@@ -112,8 +112,8 @@ If the namespace is non-durable, then it is possible to have multiple publishers
 
 **Can a namespace be published on more than one multicast addresses?**
 - No a namespace can be published only on one address. We can specify some namespace related configurations in GUAS as follows:
-- deshaw.smart.swift.MulticastAddress@/guas/s1trd/ordersys/*  = 239.195.245.3
-- deshaw.smart.swift.Transport@/guas/*/gate-to-ordersys/*     = TCP
+- johnwick771981.smart.swift.MulticastAddress@/guas/s1trd/ordersys/*  = 239.195.245.3
+- johnwick771981.smart.swift.Transport@/guas/*/gate-to-ordersys/*     = TCP
 
 **Why do I need to use reliable messaging by Durable SWIFT when I can get reliable messaging even with TCP in non-durable mode?**
   
@@ -136,11 +136,11 @@ All clients have TCP connections with the resolvers to which they are connected,
 
 **Where is the SWIFT API? How should I get started using SWIFT API?**
 
-deshaw.smart.swift.SwiftClient provides the main API to use SWIFT. You can take a look at simple SWIFT publisher/subscriber and requestor/responder applications in $BASE_DIR/src/java/deshaw/smart/swift/test for this. Please look at TestDurablePublisher.java, TestDurableSubscriber.java and their launcher scripts for sample applications that use reliable SWIFT API (if you plan to use SWIFT's reliability).
+johnwick771981.smart.swift.SwiftClient provides the main API to use SWIFT. You can take a look at simple SWIFT publisher/subscriber and requestor/responder applications in $BASE_DIR/src/java/johnwick771981/smart/swift/test for this. Please look at TestDurablePublisher.java, TestDurableSubscriber.java and their launcher scripts for sample applications that use reliable SWIFT API (if you plan to use SWIFT's reliability).
 
 **How to measure SWIFT throughput and latency?**
 
-You can measure SWIFT throughput using a simple user-friendly script swift_performance_tester.pl. And you can measure round-trip latency for different modes using swift_latency_tester.pl script. Both these scripts are located at $BASE_DIR/src/java/deshaw/smart/swift/test.
+You can measure SWIFT throughput using a simple user-friendly script swift_performance_tester.pl. And you can measure round-trip latency for different modes using swift_latency_tester.pl script. Both these scripts are located at $BASE_DIR/src/java/johnwick771981/smart/swift/test.
 
 **What is a reserved ChannelId in SWIFT? What all ChannelIds are reserved?**
   
@@ -155,7 +155,7 @@ The namespace '/' is reserved for communication with CentralResolver.
  
 - Background: Whenever the NamespaceRegistry for a domain is lost or if a publisher reaches to a high session key but the Warehouse was left at relatively smaller session key due to some issue, Warehouse rejects the publisher recovery request due to sudden jumps in the session key. To fix this actually, we might need to bounce the publisher hundreds of times to take the session key to the required value (or the value believed by Warehouse and subscribers).
 - DomainResolver now supports 'sessionKeyIncrementOffset' feature due to which it can now increment the session key for a namespace by a given offset when the publisher on that namespace forces a new session on that namespace. If the NamespaceRegistry is lost, we should do the following.
-- Bounce the DomainResolver by setting the property deshaw.smart.swift.sessionKeyIncrementOffset to some offset (say 10)
+- Bounce the DomainResolver by setting the property johnwick771981.smart.swift.sessionKeyIncrementOffset to some offset (say 10)
 - Calculate the required session key to which the GNF should reach based on log statements and the session key at which the subscribers are running.
 - Restart the GNF multiple times until it reaches the required session key (it should not take much time since the offset is high)
 - Bounce the DomainResolver by removing the property set in step 1.
@@ -197,19 +197,19 @@ lsof output showing both tick interface and enterprise interface connections and
 
 java    14709 swiftgod   17u  IPv4            1595427       0t0     TCP *:47132 (LISTEN)
 java    14709 swiftgod   29u  IPv4            1595447       0t0     TCP *:SWIFT_CentralResolver (LISTEN)
-java    14709 swiftgod   86u  IPv4           33873581       0t0     TCP diogenes30.nyc.deshaw.com:SWIFT_CentralResolver->trader-024.deshaw.com:62262 (ESTABLISHED)
-java    14709 swiftgod  133u  IPv4           31834156       0t0     TCP diogenes30.nyc.deshaw.com:SWIFT_CentralResolver->prod01.hk.deshaw.com:45917 (ESTABLISHED)
-java    14709 swiftgod  134u  IPv4           31834168       0t0     TCP diogenes30.nyc.deshaw.com:SWIFT_CentralResolver->prod01.lon.deshaw.com:47144 (ESTABLISHED)
-java    14709 swiftgod  256r  IPv4           32049705       0t0     TCP diogenes30.nyc.deshaw.com:SWIFT_CentralResolver->skyrim.hk.deshaw.com:56784 (ESTABLISHED)
-java    14709 swiftgod  280u  IPv4           31640148       0t0     TCP diogenes30.nyc.deshaw.com:SWIFT_CentralResolver->stonefield.deshaw.com:56271 (ESTABLISHED)
-java    14709 swiftgod  391u  IPv4           33006134       0t0     TCP diogenes30.nyc.deshaw.com:SWIFT_CentralResolver->seabiscuit.lon.deshaw.com:54224 (ESTABLISHED)
-java    14709 swiftgod   39u  IPv4           21084805       0t0     TCP data.diogenes30.nyc.deshaw.com:SWIFT_CentralResolver->data.feed17.nyc.deshaw.com:50503 (ESTABLISHED)
+java    14709 swiftgod   86u  IPv4           33873581       0t0     TCP diogenes30.nyc.johnwick771981.com:SWIFT_CentralResolver->trader-024.johnwick771981.com:62262 (ESTABLISHED)
+java    14709 swiftgod  133u  IPv4           31834156       0t0     TCP diogenes30.nyc.johnwick771981.com:SWIFT_CentralResolver->prod01.hk.johnwick771981.com:45917 (ESTABLISHED)
+java    14709 swiftgod  134u  IPv4           31834168       0t0     TCP diogenes30.nyc.johnwick771981.com:SWIFT_CentralResolver->prod01.lon.johnwick771981.com:47144 (ESTABLISHED)
+java    14709 swiftgod  256r  IPv4           32049705       0t0     TCP diogenes30.nyc.johnwick771981.com:SWIFT_CentralResolver->skyrim.hk.johnwick771981.com:56784 (ESTABLISHED)
+java    14709 swiftgod  280u  IPv4           31640148       0t0     TCP diogenes30.nyc.johnwick771981.com:SWIFT_CentralResolver->stonefield.johnwick771981.com:56271 (ESTABLISHED)
+java    14709 swiftgod  391u  IPv4           33006134       0t0     TCP diogenes30.nyc.johnwick771981.com:SWIFT_CentralResolver->seabiscuit.lon.johnwick771981.com:54224 (ESTABLISHED)
+java    14709 swiftgod   39u  IPv4           21084805       0t0     TCP data.diogenes30.nyc.johnwick771981.com:SWIFT_CentralResolver->data.feed17.nyc.johnwick771981.com:50503 (ESTABLISHED)
 
 
 **What is meaning of following logs?**
 
-[20150826 09:49:28.389 EDT (Director) deshaw.guas.director.Director#ordersysNamespaceIsReRecovering INFO] Ordersys namespace '/guas/guastest-mgt-hultquis-nyc-5/ordersys/0' is re-recovering; cycling is halted until the state is refreshed.
-[20150826 09:49:28.407 EDT (Director) deshaw.guas.director.Director#ordersysNamespaceHasReRecovered INFO] Ordersys namespace '/guas/guastest-mgt-hultquis-nyc-5/ordersys/0' has re-recovered; marking as consistent.
+[20150826 09:49:28.389 EDT (Director) johnwick771981.guas.director.Director#ordersysNamespaceIsReRecovering INFO] Ordersys namespace '/guas/guastest-mgt-hultquis-nyc-5/ordersys/0' is re-recovering; cycling is halted until the state is refreshed.
+[20150826 09:49:28.407 EDT (Director) johnwick771981.guas.director.Director#ordersysNamespaceHasReRecovered INFO] Ordersys namespace '/guas/guastest-mgt-hultquis-nyc-5/ordersys/0' has re-recovered; marking as consistent.
 This normally happens when Director receives a gap on ordersys namespace. This gap could be due to actual message loss or could even be due to out of ordering between large and small messages that are sent on different transports by SWIFT internally -- SWIFT sends out large messages (>64k) on TCP though the namespace is configured to use UDP multicast. This can cause out of ordering and hence gap detection in message sequence wherein small message sent on multicast arrives before large message that was previously sent over TCP.
 
 **How does client application handles resolver connection issues?**
